@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Vote - Online Voting System</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <div class="logo">Online Voting System</div>
+        <div>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="dashboard-container card">
+            <h2>Select Your Candidate</h2>
+            <div th:if="${error}" class="error-msg" th:text="${error}"></div>
+            <p style="color:#666; text-align:center; margin-bottom:1.5rem;">Click 'Vote' for your preferred choice.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Party</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="candidate, iter : ${candidates}">
+                        <td th:text="${iter.count}">1</td>
+                        <td th:text="${candidate.name}" style="font-weight:600;">Candidate Name</td>
+                        <td th:text="${candidate.party}">Party</td>
+                        <td>
+                            <form th:action="@{/dashboard/vote}" method="post">
+                                <input type="hidden" name="candidateId" th:value="${candidate.id}">
+                                <button type="submit" class="vote-btn">Vote</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="margin-top:2rem; text-align:center;">
+                <a th:href="@{/dashboard}" style="color:#888; text-decoration:none;">Cancel and Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+    <script th:src="@{/script.js}"></script>
+</body>
+</html>

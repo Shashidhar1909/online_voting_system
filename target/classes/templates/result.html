@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Results - Online Voting System</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <div class="logo">Admin Dashboard</div>
+        <div>
+            <a th:href="@{/admin}">Candidate Mgmt</a>
+            <a th:href="@{/admin/results}">View Results</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="dashboard-container card">
+            <h2 style="text-align:center;">Election Results</h2>
+            <p style="text-align:center; color:#666; margin-bottom:2rem;">Live vote counts for each candidate.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Candidate</th>
+                        <th>Party</th>
+                        <th>Vote Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="res : ${results}">
+                        <td th:text="${res.name}" style="font-weight:600;">Candidate Name</td>
+                        <td th:text="${res.party}">Party</td>
+                        <td th:text="${res.votes}" style="font-size:1.5rem; font-weight:700; color:var(--primary-color);">0</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="margin-top:2rem; text-align:center;">
+                <a th:href="@{/admin}" style="color:var(--primary-color); text-decoration:none;">Back to Candidate Management</a>
+            </div>
+        </div>
+    </div>
+    <script th:src="@{/script.js}"></script>
+</body>
+</html>

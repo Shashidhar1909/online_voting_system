@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard - Online Voting System</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <div class="logo">Admin Dashboard</div>
+        <div>
+            <a th:href="@{/admin}">Candidate Mgmt</a>
+            <a th:href="@{/admin/results}">View Results</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="dashboard-container card" style="max-width:1200px;">
+            <div class="admin-grid">
+                <!-- Add Candidate Section -->
+                <div class="card" style="box-shadow:none; border:1px solid #eee; padding:1.5rem;">
+                    <h3>Add New Candidate</h3>
+                    <form th:action="@{/admin/addCandidate}" method="post" style="margin-top:1.5rem;">
+                        <div class="form-group">
+                            <label for="name">Candidate Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter name">
+                        </div>
+                        <div class="form-group">
+                            <label for="party">Party Name</label>
+                            <input type="text" id="party" name="party" required placeholder="Enter party">
+                        </div>
+                        <button type="submit">Add Candidate</button>
+                    </form>
+                </div>
+                
+                <!-- Candidate List Section -->
+                <div style="flex:1;">
+                    <h3>Managed Candidates</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Party</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="candidate : ${candidates}">
+                                <td th:text="${candidate.name}" style="font-weight:600;">Name</td>
+                                <td th:text="${candidate.party}">Party</td>
+                                <td>
+                                    <form th:action="@{/admin/deleteCandidate}" method="post">
+                                        <input type="hidden" name="id" th:value="${candidate.id}">
+                                        <button type="submit" class="btn-danger delete-btn" style="padding:0.4rem 0.8rem; font-size:0.8rem;">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <hr style="margin:2rem 0; border:0; border-top:1px solid #eee;">
+            
+            <!-- User List Section -->
+            <div style="margin-top:2rem;">
+                <h3>Registered Users</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="u : ${users}">
+                            <td th:text="${u.name}">User Name</td>
+                            <td th:text="${u.email}">Email</td>
+                            <td th:class="${u.voted ? 'status-voted' : 'status-pending'}" th:text="${u.voted ? 'Voted' : 'Not Voted'}">Status</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script th:src="@{/script.js}"></script>
+</body>
+</html>
